@@ -1,0 +1,30 @@
+[project]
+name = "buddhism-ocr"
+version = "0.1.0"
+description = "Preprocess scanned Tibetan Buddhist PDFs and run the tibetan-ocr-app Modern OCR pipeline."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "huggingface-hub>=0.26",
+  "numpy>=1.26,<2.0",
+  "onnxruntime>=1.18",
+  "opencv-python-headless>=4.10",
+  "pillow>=10.0",
+  "pyctcdecode>=0.5",
+  "pymupdf>=1.24",
+  "pyewts>=0.2",
+  "tqdm>=4.66",
+]
+
+[project.scripts]
+buddhism-ocr = "buddhism_ocr.cli:main"
+
+[tool.uv]
+build-constraint-dependencies = ["setuptools<81"]
+
+[tool.uv.extra-build-dependencies]
+pyewts = ["setuptools<81"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

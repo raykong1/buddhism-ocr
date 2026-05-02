@@ -1,0 +1,7 @@
+.hf-cache/
+.uv-cache/
+.venv/
+__pycache__/
+*.pyc
+output/
+
